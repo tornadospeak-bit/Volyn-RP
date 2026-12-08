@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Волинь РП — рольовий проєкт про Волинь</title>
+<meta name="claude:search" content="Промо-сайт українського рольового проєкту «Волинь РП». На сторінці розповідь про проєкт, локації Волині, професії, правила та кроки, як приєднатися. Зимовий пейзаж із замком над замерзлим озером і снігопадом, схожий на лендінг ігрового RP-сервера.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef4f9;--bg2:#dce8f2;--ink:#13222e;--mute:#455b6d;--line:#bacddc;--flake:#7fa6c8;
+  --gold:#b87a10;--gold-ink:#fff;--lake:#2b7a99;--sky1:#dfe9d3;--sky2:#f3dfa8;
+  --far:#aebfd0;--mid:#dbe5ee;--t1:#6f8fa0;--t2:#3f6173;--near:#1f3a47;--s1:#8fb0cf;--s2:#d3e2ee;--s3:#f4e8dc;--sunc:#fff8e6;--glow:#ffe3b8;--w1:#d4e6f0;--w2:#8fb2c7;--castle:#5b7184;--mist:#ffffff;--snow:#f7fbff;--shore:#eef4f8;--stars:0;--aur:0;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#08121f;--bg2:#0d1b2e;--ink:#ebf2f9;--mute:#9fb6cb;--line:#223a56;--flake:#ffffff;
+  --gold:#e8b04a;--gold-ink:#1a1204;--lake:#6bb4d1;--sky1:#0e1a13;--sky2:#5a4a24;
+  --far:#182b44;--mid:#1d3350;--t1:#12283a;--t2:#0c1d2c;--near:#050c14;--s1:#030816;--s2:#0f2347;--s3:#3a5a84;--sunc:#eaf1ff;--glow:#8fb0e0;--w1:#25455f;--w2:#0a1722;--castle:#0a1420;--mist:#9bb8d4;--snow:#cfe0f2;--shore:#1d3247;--stars:.85;--aur:.5;
+}}
+:root[data-theme="dark"]{
+  --bg:#08121f;--bg2:#0d1b2e;--ink:#ebf2f9;--mute:#9fb6cb;--line:#223a56;--flake:#ffffff;
+  --gold:#e8b04a;--gold-ink:#1a1204;--lake:#6bb4d1;--sky1:#0e1a13;--sky2:#5a4a24;
+  --far:#182b44;--mid:#1d3350;--t1:#12283a;--t2:#0c1d2c;--near:#050c14;--s1:#030816;--s2:#0f2347;--s3:#3a5a84;--sunc:#eaf1ff;--glow:#8fb0e0;--w1:#25455f;--w2:#0a1722;--castle:#0a1420;--mist:#9bb8d4;--snow:#cfe0f2;--shore:#1d3247;--stars:.85;--aur:.5;
+}
+html{height:auto;scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Manrope,system-ui,sans-serif}
+h1,h2,h3{font-family:Philosopher,Georgia,serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{position:absolute;top:0;left:0;right:0;padding-top:env(safe-area-inset-top,0px)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-family:Philosopher,serif;font-weight:700;font-size:22px;text-decoration:none;color:var(--ink)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{text-decoration:none;color:var(--ink);opacity:.85}
+nav ul a:hover{opacity:1;text-decoration:underline}
+@media(max-width:640px){nav ul li:not(:last-child){display:none}}
+.hero{position:relative;min-height:640px;height:92vh;max-height:860px;overflow:hidden;background:var(--s1);display:flex;align-items:flex-start}
+.hero svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.stars{opacity:var(--stars)}.aur{opacity:var(--aur)}.sn{opacity:0}
+.sn{display:none}#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+nav{z-index:6}
+.facts2{margin-top:6px}.sbu-note{margin:26px 0 20px;max-width:60ch;color:var(--mute)}
+.dev{display:inline-block;margin-bottom:14px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--gold);background:color-mix(in srgb,var(--bg) 55%,transparent);font-weight:700;font-size:14px}
+.hero .wrap{position:relative;z-index:2;padding-top:120px}
+.hero h1{font-size:clamp(56px,13vw,150px);letter-spacing:-.01em;font-weight:700}
+.hero p{max-width:30ch;font-size:clamp(18px,2.4vw,23px);color:var(--ink);margin:14px 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid var(--gold)}
+.btn.main{background:var(--gold);color:var(--gold-ink)}
+.btn.ghost{color:var(--ink);background:transparent;border-color:var(--ink)}
+.btn:hover{filter:brightness(1.1)}
+.rushnyk{height:18px;background:
+ repeating-linear-gradient(45deg,var(--gold) 0 6px,transparent 6px 12px),
+ repeating-linear-gradient(-45deg,var(--gold) 0 6px,transparent 6px 12px);
+ background-size:24px 9px,24px 9px;background-position:0 0,0 9px;background-repeat:repeat-x;opacity:.9}
+section{padding:84px 0}
+section.alt{background:var(--bg2)}
+h2{font-size:clamp(32px,5vw,50px);margin-bottom:18px}
+.lead{max-width:60ch;color:var(--mute);font-size:19px}
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+.facts{border-left:3px solid var(--gold);padding-left:22px;display:grid;gap:18px}
+.facts b{font-family:Philosopher,serif;font-size:22px;display:block}
+.facts span{color:var(--mute);font-size:15px}
+@media(max-width:760px){.about{grid-template-columns:1fr;gap:30px}}
+.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;margin-top:36px;border-top:1px solid var(--line)}
+.place{padding:26px 22px 28px 0;border-bottom:1px solid var(--line)}
+.place h3{font-size:26px;margin-bottom:8px}
+.place p{margin:0;color:var(--mute);font-size:16px}
+.place.is-soon h3,.place.is-soon p{opacity:.6}
+.soon{display:inline-block;margin-left:10px;padding:3px 12px;border-radius:999px;background:var(--gold);color:var(--gold-ink);font:700 13px Manrope,sans-serif;vertical-align:middle}
+.jobs{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.jobs button{font:inherit;font-weight:500;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.jobs button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink);font-weight:700}
+.jobbox{margin-top:22px;max-width:62ch;padding:22px 24px;border-left:4px solid var(--lake);background:var(--bg2);min-height:96px}
+section.alt .jobbox{background:var(--bg)}
+.jobbox h3{font-size:24px;margin-bottom:6px}
+.jobbox p{margin:0;color:var(--mute)}
+.rules{columns:2;column-gap:48px;padding:0;margin:28px 0 0;list-style:none;max-width:860px}
+.rules li{break-inside:avoid;padding:0 0 18px 30px;position:relative}
+.rules li::before{content:"";position:absolute;left:0;top:.6em;width:14px;height:14px;transform:rotate(45deg);background:var(--gold)}
+@media(max-width:700px){.rules{columns:1}}
+.steps{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:0;counter-reset:s;max-width:720px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:54px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);font:700 34px Philosopher,serif;color:var(--gold)}
+.steps b{display:block;font-size:18px}
+.steps span{color:var(--mute)}
+.cta{text-align:center}
+.cta .lead{margin:0 auto 28px}
+.cta .btns{justify-content:center}
+footer{padding:30px 0 40px;color:var(--mute);font-size:14px;text-align:center;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){
+ .drift{animation:dr 28s ease-in-out infinite alternate}.d2{animation-duration:36s;animation-direction:alternate-reverse}
+ @keyframes dr{from{transform:translateX(-50px)}to{transform:translateX(50px)}}
+ .sn{opacity:.85;animation:fall linear infinite}
+ @keyframes fall{to{transform:translate(var(--dx),580px)}}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#top">Волинь РП</a>
+<ul><li><a href="#about">Про проєкт</a></li><li><a href="#places">Локації</a></li><li><a href="#jobs">Професії</a></li><li><a href="#sbu">СБУ</a></li><li><a href="#rules">Правила</a></li><li><a href="#join">Приєднатися</a></li></ul></div></nav>
+
+<header class="hero" id="top">
+<svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--s1)"/><stop offset=".55" style="stop-color:var(--s2)"/><stop offset="1" style="stop-color:var(--s3)"/></linearGradient>
+<linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--w1)"/><stop offset="1" style="stop-color:var(--w2)"/></linearGradient>
+<linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--mist);stop-opacity:0"/><stop offset=".5" style="stop-color:var(--mist)"/><stop offset="1" style="stop-color:var(--mist);stop-opacity:0"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" style="stop-color:var(--glow)"/><stop offset="1" style="stop-color:var(--glow);stop-opacity:0"/></radialGradient>
+<filter id="bl" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.2"/></filter>
+<filter id="bm" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+<clipPath id="wc"><rect x="0" y="400" width="1200" height="160"/></clipPath>
+<g id="castle"><path d="M430 402 Q520 332 620 338 Q720 332 810 402Z" style="fill:var(--mid)"/>
+<g style="fill:var(--castle);stroke:var(--snow);stroke-width:1.6;stroke-linejoin:round"><rect x="540" y="318" width="162" height="28"/><rect x="540" y="313" width="5" height="6"/><rect x="549" y="313" width="5" height="6"/><rect x="558" y="313" width="5" height="6"/><rect x="567" y="313" width="5" height="6"/><rect x="576" y="313" width="5" height="6"/><rect x="585" y="313" width="5" height="6"/><rect x="594" y="313" width="5" height="6"/><rect x="603" y="313" width="5" height="6"/><rect x="612" y="313" width="5" height="6"/><rect x="621" y="313" width="5" height="6"/><rect x="630" y="313" width="5" height="6"/><rect x="639" y="313" width="5" height="6"/><rect x="648" y="313" width="5" height="6"/><rect x="657" y="313" width="5" height="6"/><rect x="666" y="313" width="5" height="6"/><rect x="675" y="313" width="5" height="6"/><rect x="684" y="313" width="5" height="6"/><rect x="693" y="313" width="5" height="6"/>
+<rect x="548" y="270" width="32" height="76"/><path d="M543 272 L564 236 L585 272Z"/>
+<rect x="600" y="285" width="32" height="61"/><path d="M595 287 L616 253 L637 287Z"/>
+<rect x="668" y="275" width="32" height="71"/><path d="M663 277 L684 242 L705 277Z"/></g>
+<g style="fill:var(--sunc)" opacity=".8"><rect x="561" y="290" width="4" height="9" rx="2"/><rect x="613" y="305" width="4" height="9" rx="2"/><rect x="681" y="295" width="4" height="9" rx="2"/></g></g>
+</defs>
+<rect width="1200" height="560" fill="url(#sky)"/>
+<g class="stars" fill="#fff"><circle cx="252" cy="62" r="1"/><circle cx="799" cy="30" r="1.3"/><circle cx="1099" cy="210" r="1.3"/><circle cx="536" cy="191" r="0.8"/><circle cx="713" cy="137" r="0.8"/><circle cx="76" cy="120" r="1.3"/><circle cx="1127" cy="115" r="1.3"/><circle cx="998" cy="15" r="1"/><circle cx="131" cy="117" r="0.8"/><circle cx="354" cy="144" r="1.3"/><circle cx="287" cy="128" r="1"/><circle cx="1057" cy="193" r="1.8"/><circle cx="1008" cy="156" r="0.8"/><circle cx="453" cy="120" r="1.3"/><circle cx="1150" cy="171" r="1"/><circle cx="1070" cy="139" r="1.3"/><circle cx="638" cy="179" r="1.8"/><circle cx="426" cy="85" r="1"/><circle cx="1115" cy="142" r="1.3"/><circle cx="1173" cy="135" r="1"/><circle cx="841" cy="145" r="0.8"/><circle cx="1030" cy="9" r="1.8"/><circle cx="56" cy="145" r="0.8"/><circle cx="1056" cy="110" r="0.8"/><circle cx="1005" cy="31" r="1"/><circle cx="134" cy="145" r="1.8"/><circle cx="847" cy="212" r="1.8"/><circle cx="551" cy="71" r="1.8"/><circle cx="1009" cy="40" r="1.3"/><circle cx="888" cy="216" r="1.8"/><circle cx="1075" cy="89" r="0.8"/><circle cx="392" cy="115" r="0.8"/><circle cx="532" cy="41" r="0.8"/><circle cx="72" cy="57" r="1"/><circle cx="465" cy="11" r="1.3"/><circle cx="659" cy="193" r="1.3"/><circle cx="500" cy="166" r="1.8"/><circle cx="214" cy="135" r="0.8"/><circle cx="1045" cy="167" r="1.3"/><circle cx="404" cy="187" r="1.8"/><circle cx="47" cy="104" r="1.8"/><circle cx="1084" cy="165" r="1"/><circle cx="1102" cy="60" r="1"/><circle cx="1084" cy="63" r="1"/><circle cx="476" cy="197" r="1.3"/><circle cx="370" cy="88" r="1.3"/><circle cx="398" cy="63" r="1"/><circle cx="198" cy="42" r="1"/><circle cx="271" cy="194" r="0.8"/><circle cx="531" cy="107" r="0.8"/><circle cx="890" cy="221" r="1.8"/><circle cx="1112" cy="210" r="1"/><circle cx="410" cy="111" r="0.8"/><circle cx="196" cy="59" r="1.3"/><circle cx="739" cy="37" r="1.3"/><circle cx="1029" cy="183" r="1"/><circle cx="144" cy="131" r="0.8"/><circle cx="49" cy="17" r="1.8"/><circle cx="300" cy="56" r="1"/><circle cx="235" cy="60" r="1"/><circle cx="323" cy="80" r="0.8"/><circle cx="1187" cy="23" r="1"/><circle cx="946" cy="27" r="0.8"/><circle cx="669" cy="108" r="1.8"/><circle cx="873" cy="139" r="1.3"/><circle cx="880" cy="61" r="1.3"/><circle cx="27" cy="170" r="0.8"/><circle cx="410" cy="54" r="1.8"/><circle cx="929" cy="100" r="1.3"/><circle cx="830" cy="57" r="1"/></g>
+<g class="aur" filter="url(#bm)"><ellipse cx="360" cy="130" rx="340" ry="34" fill="#3fe0a8" transform="rotate(-8 360 130)"/><ellipse cx="640" cy="90" rx="300" ry="26" fill="#6a8cff" transform="rotate(6 640 90)"/><ellipse cx="900" cy="150" rx="240" ry="22" fill="#3fe0a8" transform="rotate(-4 900 150)"/></g>
+<circle cx="740" cy="318" r="230" fill="url(#glow)"/>
+<circle cx="740" cy="318" r="42" style="fill:var(--sunc)"/>
+<path d="M0 372 L90 318 L170 352 L280 292 L380 350 L470 322 L560 360 L650 330 L760 366 L870 306 L980 350 L1070 316 L1200 360 V410 H0Z" style="fill:var(--far)"/>
+<path d="M280 292 L255 322 L270 316 L282 332 L292 314 L305 326Z M870 306 L848 332 L862 326 L874 340 L884 326 L896 336Z M90 318 L72 338 L88 332 L100 344Z M1070 316 L1052 338 L1066 332 L1082 342Z" style="fill:var(--snow)" opacity=".9"/>
+<rect y="340" width="1200" height="70" fill="url(#mist)"/>
+<use href="#castle"/>
+<path d="M-10 366 L-6 381 L-8 381 L-5 393 L-7 393 L-3 404 L-17 404 L-13 393 L-15 393 L-12 381 L-14 381 L-10 366ZM3 354 L8 373 L6 373 L10 389 L7 389 L12 404 L-5 404 L-0 389 L-4 389 L1 373 L-1 373 L3 354ZM16 365 L20 380 L18 380 L22 392 L19 392 L23 404 L9 404 L13 392 L11 392 L14 380 L12 380 L16 365ZM30 373 L33 385 L31 385 L34 395 L32 395 L35 404 L25 404 L28 395 L26 395 L28 385 L27 385 L30 373ZM43 362 L47 378 L45 378 L49 391 L46 391 L50 404 L36 404 L40 391 L37 391 L41 378 L39 378 L43 362ZM58 376 L61 386 L60 386 L62 395 L60 395 L63 404 L53 404 L56 395 L54 395 L57 386 L56 386 L58 376ZM70 376 L72 386 L71 386 L74 395 L72 395 L75 404 L65 404 L68 395 L66 395 L68 386 L67 386 L70 376ZM85 360 L89 377 L87 377 L91 391 L88 391 L93 404 L77 404 L82 391 L79 391 L83 377 L81 377 L85 360ZM95 352 L99 372 L97 372 L102 389 L98 389 L104 404 L86 404 L91 389 L87 389 L92 372 L90 372 L95 352ZM111 361 L115 377 L113 377 L117 391 L114 391 L119 404 L104 404 L108 391 L105 391 L109 377 L107 377 L111 361ZM125 374 L128 385 L127 385 L129 395 L127 395 L130 404 L120 404 L123 395 L121 395 L124 385 L122 385 L125 374ZM134 364 L138 379 L136 379 L140 392 L137 392 L141 404 L127 404 L132 392 L129 392 L132 379 L131 379 L134 364ZM144 373 L147 385 L145 385 L148 395 L146 395 L149 404 L139 404 L142 395 L140 395 L142 385 L141 385 L144 373ZM155 377 L157 387 L156 387 L159 396 L157 396 L160 404 L150 404 L153 396 L151 396 L154 387 L152 387 L155 377ZM168 367 L171 381 L169 381 L173 393 L170 393 L174 404 L161 404 L165 393 L162 393 L166 381 L164 381 L168 367ZM183 365 L187 380 L185 380 L189 392 L186 392 L190 404 L176 404 L180 392 L178 392 L181 380 L179 380 L183 365ZM197 365 L201 380 L199 380 L203 392 L200 392 L204 404 L191 404 L195 392 L192 392 L195 380 L194 380 L197 365ZM212 366 L215 381 L213 381 L217 393 L214 393 L218 404 L205 404 L209 393 L206 393 L210 381 L208 381 L212 366ZM223 352 L228 372 L225 372 L230 388 L227 388 L232 404 L214 404 L219 388 L216 388 L220 372 L218 372 L223 352ZM240 356 L244 374 L242 374 L246 390 L243 390 L248 404 L231 404 L236 390 L233 390 L237 374 L235 374 L240 356ZM254 370 L258 383 L256 383 L259 394 L257 394 L260 404 L248 404 L252 394 L250 394 L253 383 L251 383 L254 370ZM265 370 L268 383 L267 383 L270 394 L268 394 L271 404 L259 404 L263 394 L261 394 L264 383 L262 383 L265 370ZM275 358 L279 376 L277 376 L281 390 L278 390 L283 404 L267 404 L272 390 L268 390 L273 376 L271 376 L275 358ZM287 356 L292 374 L289 374 L294 390 L290 390 L295 404 L279 404 L284 390 L280 390 L285 374 L283 374 L287 356ZM299 353 L304 372 L302 372 L306 389 L303 389 L308 404 L290 404 L296 389 L292 389 L297 372 L294 372 L299 353ZM315 378 L317 388 L316 388 L319 396 L317 396 L319 404 L310 404 L313 396 L311 396 L314 388 L312 388 L315 378ZM326 354 L330 373 L328 373 L333 389 L329 389 L334 404 L317 404 L322 389 L319 389 L323 373 L321 373 L326 354ZM338 353 L343 372 L341 372 L346 389 L342 389 L347 404 L330 404 L335 389 L331 389 L336 372 L334 372 L338 353ZM351 376 L353 387 L352 387 L355 396 L353 396 L356 404 L346 404 L349 396 L347 396 L349 387 L348 387 L351 376ZM365 358 L369 375 L367 375 L371 390 L368 390 L373 404 L357 404 L361 390 L358 390 L362 375 L360 375 L365 358ZM376 376 L379 386 L377 386 L380 396 L378 396 L381 404 L371 404 L374 396 L372 396 L375 386 L373 386 L376 376ZM388 353 L392 372 L390 372 L395 389 L391 389 L396 404 L379 404 L384 389 L380 389 L385 372 L383 372 L388 353ZM403 375 L405 386 L404 386 L407 395 L405 395 L408 404 L398 404 L401 395 L399 395 L401 386 L400 386 L403 375ZM414 375 L416 386 L415 386 L418 395 L416 395 L419 404 L409 404 L412 395 L410 395 L412 386 L411 386 L414 375ZM423 357 L428 375 L425 375 L430 390 L426 390 L431 404 L415 404 L420 390 L417 390 L421 375 L419 375 L423 357ZM434 363 L438 379 L436 379 L439 392 L436 392 L441 404 L427 404 L431 392 L428 392 L432 379 L430 379 L434 363ZM446 373 L449 385 L448 385 L451 395 L448 395 L452 404 L441 404 L444 395 L442 395 L445 385 L443 385 L446 373ZM461 375 L464 386 L462 386 L465 395 L463 395 L466 404 L456 404 L459 395 L457 395 L460 386 L458 386 L461 375ZM475 375 L478 386 L477 386 L479 395 L477 395 L480 404 L470 404 L473 395 L471 395 L474 386 L472 386 L475 375ZM488 372 L491 384 L489 384 L492 395 L490 395 L493 404 L482 404 L485 395 L483 395 L486 384 L485 384 L488 372ZM499 353 L504 372 L501 372 L506 389 L502 389 L508 404 L490 404 L495 389 L492 389 L496 372 L494 372 L499 353ZM514 374 L517 385 L516 385 L518 395 L516 395 L519 404 L509 404 L512 395 L510 395 L513 385 L511 385 L514 374ZM530 374 L533 385 L532 385 L534 395 L532 395 L535 404 L525 404 L528 395 L526 395 L529 385 L527 385 L530 374ZM542 374 L545 385 L544 385 L547 395 L544 395 L548 404 L537 404 L540 395 L538 395 L541 385 L539 385 L542 374ZM556 375 L559 386 L558 386 L560 395 L558 395 L561 404 L551 404 L554 395 L552 395 L555 386 L554 386 L556 375ZM573 374 L576 385 L575 385 L577 395 L575 395 L578 404 L568 404 L571 395 L569 395 L572 385 L570 385 L573 374ZM584 374 L587 385 L586 385 L589 395 L586 395 L590 404 L579 404 L582 395 L580 395 L583 385 L581 385 L584 374ZM596 374 L599 385 L597 385 L600 395 L598 395 L601 404 L591 404 L594 395 L592 395 L595 385 L593 385 L596 374ZM606 376 L608 386 L607 386 L610 395 L608 395 L611 404 L601 404 L604 395 L602 395 L604 386 L603 386 L606 376ZM619 374 L622 385 L621 385 L624 395 L621 395 L625 404 L614 404 L617 395 L615 395 L618 385 L616 385 L619 374ZM633 374 L636 385 L635 385 L637 395 L635 395 L638 404 L628 404 L631 395 L629 395 L632 385 L630 385 L633 374ZM646 374 L649 385 L647 385 L650 395 L648 395 L651 404 L641 404 L644 395 L642 395 L644 385 L643 385 L646 374ZM659 374 L661 385 L660 385 L663 395 L661 395 L664 404 L653 404 L657 395 L654 395 L657 385 L656 385 L659 374ZM674 374 L677 385 L676 385 L679 395 L677 395 L680 404 L669 404 L672 395 L670 395 L673 385 L672 385 L674 374ZM685 374 L688 385 L686 385 L689 395 L687 395 L690 404 L680 404 L683 395 L681 395 L683 385 L682 385 L685 374ZM700 374 L703 385 L702 385 L704 395 L702 395 L705 404 L695 404 L698 395 L696 395 L699 385 L697 385 L700 374ZM711 374 L714 385 L712 385 L715 395 L713 395 L716 404 L706 404 L709 395 L707 395 L709 385 L708 385 L711 374ZM727 374 L730 385 L729 385 L731 395 L729 395 L732 404 L722 404 L725 395 L723 395 L726 385 L724 385 L727 374ZM744 374 L747 385 L745 385 L748 395 L746 395 L749 404 L739 404 L742 395 L740 395 L742 385 L741 385 L744 374ZM758 374 L760 385 L759 385 L762 395 L760 395 L763 404 L752 404 L755 395 L753 395 L756 385 L755 385 L758 374ZM768 377 L770 387 L769 387 L771 396 L769 396 L772 404 L763 404 L766 396 L764 396 L766 387 L765 387 L768 377ZM784 374 L787 385 L786 385 L788 395 L786 395 L789 404 L779 404 L782 395 L780 395 L783 385 L781 385 L784 374ZM799 374 L802 385 L800 385 L803 395 L801 395 L804 404 L794 404 L797 395 L795 395 L797 385 L796 385 L799 374ZM814 362 L818 378 L816 378 L820 392 L817 392 L821 404 L807 404 L811 392 L808 392 L812 378 L810 378 L814 362ZM826 373 L829 385 L827 385 L830 395 L828 395 L831 404 L820 404 L823 395 L821 395 L824 385 L823 385 L826 373ZM840 376 L843 387 L842 387 L844 396 L842 396 L845 404 L836 404 L838 396 L836 396 L839 387 L838 387 L840 376ZM851 363 L855 379 L853 379 L857 392 L854 392 L858 404 L844 404 L848 392 L846 392 L849 379 L847 379 L851 363ZM867 362 L871 378 L869 378 L873 391 L870 391 L874 404 L860 404 L864 391 L861 391 L865 378 L863 378 L867 362ZM878 354 L883 373 L881 373 L885 389 L882 389 L887 404 L870 404 L875 389 L871 389 L876 373 L874 373 L878 354ZM889 378 L891 388 L890 388 L893 396 L891 396 L894 404 L884 404 L887 396 L885 396 L888 388 L886 388 L889 378ZM900 366 L904 381 L902 381 L905 393 L903 393 L907 404 L894 404 L898 393 L895 393 L898 381 L897 381 L900 366ZM910 373 L913 385 L911 385 L914 395 L912 395 L915 404 L904 404 L908 395 L905 395 L908 385 L907 385 L910 373ZM922 363 L926 379 L924 379 L927 392 L925 392 L929 404 L915 404 L919 392 L916 392 L920 379 L918 379 L922 363ZM932 369 L935 382 L934 382 L937 393 L934 393 L938 404 L926 404 L929 393 L927 393 L930 382 L928 382 L932 369ZM948 353 L953 372 L950 372 L955 389 L951 389 L957 404 L939 404 L944 389 L941 389 L945 372 L943 372 L948 353ZM962 360 L966 377 L964 377 L968 391 L965 391 L970 404 L954 404 L959 391 L956 391 L960 377 L958 377 L962 360ZM976 374 L979 386 L977 386 L980 395 L978 395 L981 404 L971 404 L974 395 L972 395 L974 386 L973 386 L976 374ZM985 378 L988 388 L986 388 L989 396 L987 396 L990 404 L981 404 L983 396 L981 396 L984 388 L983 388 L985 378ZM1001 360 L1006 377 L1003 377 L1008 391 L1004 391 L1009 404 L994 404 L998 391 L995 391 L999 377 L997 377 L1001 360ZM1018 377 L1020 388 L1019 388 L1022 396 L1020 396 L1023 404 L1013 404 L1016 396 L1014 396 L1017 388 L1015 388 L1018 377ZM1032 365 L1036 380 L1034 380 L1037 392 L1035 392 L1039 404 L1025 404 L1029 392 L1027 392 L1030 380 L1028 380 L1032 365ZM1047 370 L1050 383 L1048 383 L1052 394 L1049 394 L1053 404 L1041 404 L1044 394 L1042 394 L1045 383 L1044 383 L1047 370ZM1064 376 L1066 387 L1065 387 L1068 396 L1066 396 L1069 404 L1059 404 L1062 396 L1060 396 L1062 387 L1061 387 L1064 376ZM1077 359 L1081 376 L1079 376 L1083 390 L1080 390 L1085 404 L1069 404 L1074 390 L1071 390 L1075 376 L1073 376 L1077 359ZM1093 359 L1097 376 L1095 376 L1099 390 L1096 390 L1101 404 L1085 404 L1090 390 L1087 390 L1091 376 L1089 376 L1093 359ZM1108 357 L1112 375 L1110 375 L1114 390 L1111 390 L1116 404 L1100 404 L1105 390 L1101 390 L1106 375 L1103 375 L1108 357ZM1124 369 L1127 382 L1126 382 L1129 393 L1126 393 L1130 404 L1118 404 L1122 393 L1119 393 L1122 382 L1121 382 L1124 369ZM1138 355 L1143 373 L1141 373 L1145 389 L1142 389 L1147 404 L1130 404 L1135 389 L1132 389 L1136 373 L1134 373 L1138 355ZM1154 367 L1158 381 L1156 381 L1159 393 L1157 393 L1161 404 L1148 404 L1152 393 L1149 393 L1153 381 L1151 381 L1154 367ZM1170 356 L1174 374 L1172 374 L1176 389 L1173 389 L1178 404 L1161 404 L1166 389 L1163 389 L1167 374 L1165 374 L1170 356ZM1183 362 L1187 378 L1185 378 L1189 391 L1186 391 L1191 404 L1176 404 L1180 391 L1177 391 L1181 378 L1179 378 L1183 362ZM1195 363 L1199 378 L1197 378 L1201 392 L1198 392 L1202 404 L1188 404 L1192 392 L1189 392 L1193 378 L1191 378 L1195 363ZM1209 376 L1212 387 L1210 387 L1213 396 L1211 396 L1214 404 L1204 404 L1207 396 L1205 396 L1208 387 L1206 387 L1209 376Z" style="fill:var(--t1)"/>
+<path d="M0 404 Q300 388 600 404 T1200 398 V420 H0Z" style="fill:var(--snow)"/>
+<path d="M-10 322 L-1 357 L-5 357 L4 386 L-3 386 L7 414 L-27 414 L-17 386 L-24 386 L-15 357 L-19 357 L-10 322ZM17 335 L25 365 L21 365 L29 390 L23 390 L32 414 L2 414 L11 390 L5 390 L13 365 L9 365 L17 335ZM38 334 L46 365 L42 365 L50 390 L44 390 L52 414 L23 414 L32 390 L26 390 L33 365 L29 365 L38 334ZM61 348 L67 373 L64 373 L71 394 L66 394 L73 414 L48 414 L56 394 L51 394 L57 373 L54 373 L61 348ZM87 364 L92 383 L90 383 L95 399 L91 399 L96 414 L78 414 L83 399 L80 399 L85 383 L82 383 L87 364ZM112 367 L117 385 L115 385 L119 400 L116 400 L121 414 L104 414 L109 400 L105 400 L110 385 L108 385 L112 367ZM136 346 L143 372 L139 372 L146 394 L141 394 L148 414 L123 414 L131 394 L125 394 L132 372 L129 372 L136 346ZM154 336 L162 366 L158 366 L166 391 L160 391 L169 414 L140 414 L148 391 L142 391 L150 366 L146 366 L154 336ZM176 340 L184 368 L180 368 L187 392 L182 392 L190 414 L162 414 L171 392 L165 392 L172 368 L169 368 L176 340ZM204 356 L210 378 L207 378 L212 397 L208 397 L214 414 L193 414 L199 397 L195 397 L201 378 L198 378 L204 356ZM219 354 L225 377 L222 377 L228 396 L224 396 L230 414 L208 414 L215 396 L210 396 L216 377 L213 377 L219 354ZM244 359 L249 380 L246 380 L252 397 L248 397 L254 414 L233 414 L239 397 L235 397 L241 380 L238 380 L244 359ZM261 326 L270 360 L266 360 L274 388 L268 388 L278 414 L245 414 L255 388 L248 388 L257 360 L252 360 L261 326ZM285 348 L292 373 L289 373 L295 394 L290 394 L298 414 L273 414 L280 394 L275 394 L282 373 L279 373 L285 348ZM312 353 L319 376 L316 376 L322 396 L317 396 L324 414 L301 414 L308 396 L303 396 L309 376 L306 376 L312 353ZM337 359 L342 380 L339 380 L345 397 L341 397 L347 414 L326 414 L333 397 L328 397 L334 380 L331 380 L337 359ZM358 331 L366 362 L362 362 L370 389 L364 389 L373 414 L342 414 L352 389 L345 389 L354 362 L349 362 L358 331ZM385 328 L394 360 L390 360 L398 388 L392 388 L401 414 L369 414 L379 388 L372 388 L381 360 L376 360 L385 328ZM406 341 L413 369 L409 369 L417 392 L411 392 L419 414 L392 414 L400 392 L395 392 L402 369 L398 369 L406 341ZM425 362 L431 382 L428 382 L433 398 L429 398 L435 414 L416 414 L421 398 L417 398 L423 382 L420 382 L425 362ZM447 329 L456 362 L452 362 L460 389 L454 389 L463 414 L432 414 L441 389 L435 389 L443 362 L439 362 L447 329ZM474 335 L482 365 L478 365 L486 390 L480 390 L488 414 L459 414 L468 390 L462 390 L470 365 L466 365 L474 335ZM502 376 L506 390 L504 390 L507 403 L505 403 L509 414 L495 414 L499 403 L496 403 L500 390 L498 390 L502 376ZM519 376 L523 390 L521 390 L525 403 L522 403 L526 414 L512 414 L517 403 L514 403 L517 390 L516 390 L519 376ZM538 376 L542 390 L540 390 L544 403 L541 403 L546 414 L531 414 L536 403 L533 403 L537 390 L535 390 L538 376ZM559 376 L563 390 L561 390 L565 403 L562 403 L566 414 L552 414 L556 403 L554 403 L557 390 L555 390 L559 376ZM581 376 L585 390 L583 390 L587 403 L584 403 L588 414 L574 414 L578 403 L576 403 L579 390 L577 390 L581 376ZM608 376 L612 390 L610 390 L613 403 L611 403 L615 414 L601 414 L605 403 L602 403 L606 390 L604 390 L608 376ZM629 376 L633 390 L631 390 L635 403 L632 403 L636 414 L622 414 L626 403 L623 403 L627 390 L625 390 L629 376ZM645 376 L649 390 L647 390 L651 403 L648 403 L652 414 L638 414 L642 403 L639 403 L643 390 L641 390 L645 376ZM661 376 L665 390 L663 390 L667 403 L664 403 L668 414 L654 414 L658 403 L655 403 L659 390 L657 390 L661 376ZM684 376 L688 390 L686 390 L689 403 L687 403 L691 414 L677 414 L681 403 L678 403 L682 390 L680 390 L684 376ZM710 376 L714 390 L712 390 L715 403 L712 403 L717 414 L703 414 L707 403 L704 403 L708 390 L706 390 L710 376ZM727 376 L731 390 L729 390 L733 403 L730 403 L734 414 L720 414 L724 403 L721 403 L725 390 L723 390 L727 376ZM743 376 L746 390 L744 390 L748 403 L745 403 L750 414 L735 414 L740 403 L737 403 L741 390 L739 390 L743 376ZM761 376 L765 390 L763 390 L767 403 L764 403 L768 414 L754 414 L758 403 L755 403 L759 390 L757 390 L761 376ZM777 376 L781 390 L779 390 L783 403 L780 403 L784 414 L770 414 L774 403 L771 403 L775 390 L773 390 L777 376ZM798 376 L802 390 L800 390 L804 403 L801 403 L805 414 L791 414 L796 403 L793 403 L796 390 L795 390 L798 376ZM822 331 L831 362 L827 362 L835 389 L829 389 L838 414 L807 414 L816 389 L810 389 L818 362 L814 362 L822 331ZM850 337 L858 366 L854 366 L862 391 L856 391 L865 414 L836 414 L845 391 L839 391 L847 366 L843 366 L850 337ZM869 346 L875 372 L872 372 L879 394 L874 394 L881 414 L856 414 L863 394 L858 394 L865 372 L862 372 L869 346ZM886 368 L891 385 L889 385 L893 400 L890 400 L895 414 L878 414 L883 400 L879 400 L884 385 L882 385 L886 368ZM908 335 L916 365 L912 365 L920 390 L914 390 L923 414 L893 414 L902 390 L896 390 L904 365 L900 365 L908 335ZM926 355 L932 378 L929 378 L934 396 L930 396 L937 414 L915 414 L921 396 L917 396 L923 378 L920 378 L926 355ZM946 336 L954 366 L950 366 L957 391 L951 391 L960 414 L931 414 L940 391 L934 391 L942 366 L938 366 L946 336ZM968 340 L975 368 L972 368 L979 392 L973 392 L982 414 L954 414 L962 392 L957 392 L964 368 L960 368 L968 340ZM993 350 L1000 374 L997 374 L1003 395 L998 395 L1005 414 L981 414 L988 395 L984 395 L990 374 L987 374 L993 350ZM1019 326 L1028 360 L1024 360 L1032 388 L1026 388 L1035 414 L1003 414 L1013 388 L1006 388 L1015 360 L1010 360 L1019 326ZM1036 325 L1045 359 L1040 359 L1049 387 L1042 387 L1052 414 L1019 414 L1029 387 L1022 387 L1031 359 L1027 359 L1036 325ZM1061 362 L1066 382 L1063 382 L1068 398 L1065 398 L1070 414 L1051 414 L1057 398 L1053 398 L1058 382 L1055 382 L1061 362ZM1082 339 L1090 368 L1086 368 L1093 392 L1088 392 L1096 414 L1068 414 L1076 392 L1071 392 L1078 368 L1074 368 L1082 339ZM1109 351 L1116 375 L1113 375 L1119 395 L1114 395 L1121 414 L1098 414 L1105 395 L1100 395 L1106 375 L1103 375 L1109 351ZM1132 328 L1141 360 L1137 360 L1145 388 L1139 388 L1148 414 L1116 414 L1126 388 L1119 388 L1128 360 L1124 360 L1132 328ZM1158 325 L1167 359 L1163 359 L1172 387 L1165 387 L1175 414 L1142 414 L1152 387 L1145 387 L1154 359 L1149 359 L1158 325ZM1180 338 L1188 367 L1184 367 L1191 391 L1185 391 L1194 414 L1166 414 L1174 391 L1168 391 L1176 367 L1172 367 L1180 338ZM1198 335 L1206 365 L1202 365 L1210 390 L1204 390 L1213 414 L1183 414 L1192 390 L1186 390 L1194 365 L1190 365 L1198 335Z" style="fill:var(--t2);stroke:var(--snow);stroke-width:1.2;stroke-opacity:.7;stroke-linejoin:round"/>
+<rect y="400" width="1200" height="160" fill="url(#wat)"/>
+<g clip-path="url(#wc)"><use href="#castle" transform="translate(0,800) scale(1,-1)" opacity=".28" filter="url(#bl)"/>
+<g style="fill:var(--sunc)" opacity=".35"><rect x="710.0" y="406" width="60" height="3" rx="1.5"/><rect x="714.0" y="415" width="52" height="3" rx="1.5"/><rect x="708.0" y="424" width="64" height="3" rx="1.5"/><rect x="720.0" y="433" width="40" height="3" rx="1.5"/><rect x="712.0" y="442" width="56" height="3" rx="1.5"/><rect x="723.0" y="451" width="34" height="3" rx="1.5"/><rect x="718.0" y="460" width="44" height="3" rx="1.5"/><rect x="728.0" y="469" width="24" height="3" rx="1.5"/><rect x="725.0" y="478" width="30" height="3" rx="1.5"/><rect x="732.0" y="487" width="16" height="3" rx="1.5"/><rect x="730.0" y="496" width="20" height="3" rx="1.5"/></g>
+<g style="fill:var(--snow)" opacity=".4"><rect x="923" y="410" width="118" height="1.6" rx=".8"/><rect x="297" y="419" width="176" height="1.6" rx=".8"/><rect x="959" y="428" width="218" height="1.6" rx=".8"/><rect x="767" y="437" width="156" height="1.6" rx=".8"/><rect x="976" y="446" width="166" height="1.6" rx=".8"/><rect x="773" y="455" width="180" height="1.6" rx=".8"/><rect x="568" y="464" width="102" height="1.6" rx=".8"/><rect x="262" y="473" width="128" height="1.6" rx=".8"/><rect x="204" y="482" width="176" height="1.6" rx=".8"/><rect x="748" y="491" width="108" height="1.6" rx=".8"/><rect x="337" y="500" width="159" height="1.6" rx=".8"/><rect x="967" y="509" width="150" height="1.6" rx=".8"/><rect x="576" y="518" width="200" height="1.6" rx=".8"/></g>
+<path d="M120 450 L210 470 L260 455 M330 500 L420 480 L470 505 L560 490 M700 440 L780 465 L850 450 L930 470 M980 510 L1060 492 M200 520 L300 510" fill="none" style="stroke:var(--snow)" stroke-width="1.2" opacity=".5"/></g>
+<ellipse class="drift" cx="420" cy="412" rx="360" ry="22" style="fill:var(--mist)" filter="url(#bm)"/>
+<ellipse class="drift d2" cx="900" cy="424" rx="320" ry="18" style="fill:var(--mist)" filter="url(#bm)"/>
+<path d="M0 516 Q180 484 380 508 T800 504 T1200 496 V560 H0Z" style="fill:var(--shore)"/>
+<path d="M-10 200 L24 325 L7 325 L40 431 L15 431 L51 530 L-71 530 L-35 431 L-60 431 L-27 325 L-44 325 L-10 200ZM70 110 L113 270 L91 270 L133 404 L102 404 L148 530 L-8 530 L38 404 L7 404 L49 270 L27 270 L70 110ZM150 230 L181 344 L165 344 L195 440 L172 440 L206 530 L94 530 L128 440 L105 440 L135 344 L119 344 L150 230ZM1210 190 L1245 319 L1227 319 L1261 428 L1236 428 L1273 530 L1147 530 L1184 428 L1159 428 L1193 319 L1175 319 L1210 190ZM1130 100 L1174 263 L1152 263 L1194 401 L1162 401 L1210 530 L1050 530 L1098 401 L1066 401 L1108 263 L1086 263 L1130 100ZM1050 230 L1081 344 L1065 344 L1095 440 L1072 440 L1106 530 L994 530 L1028 440 L1005 440 L1035 344 L1019 344 L1050 230Z" style="fill:var(--near);stroke:var(--snow);stroke-width:1.6;stroke-opacity:.8;stroke-linejoin:round"/>
+<g class="snow" fill="#fff"><circle class="sn" style="--dx:-38px;animation-duration:11.1s;animation-delay:-0.2s" cx="173" cy="-10" r="3"/><circle class="sn" style="--dx:22px;animation-duration:11.8s;animation-delay:-7.6s" cx="698" cy="-10" r="2.4"/><circle class="sn" style="--dx:-15px;animation-duration:14.3s;animation-delay:-11.2s" cx="327" cy="-10" r="3"/><circle class="sn" style="--dx:-33px;animation-duration:14.2s;animation-delay:-13.2s" cx="757" cy="-10" r="3"/><circle class="sn" style="--dx:47px;animation-duration:8.5s;animation-delay:-3.1s" cx="378" cy="-10" r="1.4"/><circle class="sn" style="--dx:-7px;animation-duration:9.4s;animation-delay:-1.5s" cx="728" cy="-10" r="1.4"/><circle class="sn" style="--dx:-21px;animation-duration:9.2s;animation-delay:-14.4s" cx="612" cy="-10" r="2.4"/><circle class="sn" style="--dx:-23px;animation-duration:12.3s;animation-delay:-8.5s" cx="1091" cy="-10" r="1.4"/><circle class="sn" style="--dx:-1px;animation-duration:11.1s;animation-delay:-7.5s" cx="436" cy="-10" r="1.4"/><circle class="sn" style="--dx:47px;animation-duration:10.2s;animation-delay:-8.6s" cx="235" cy="-10" r="1.4"/><circle class="sn" style="--dx:44px;animation-duration:8.9s;animation-delay:-6.7s" cx="1033" cy="-10" r="1.4"/><circle class="sn" style="--dx:47px;animation-duration:8.6s;animation-delay:-5.6s" cx="201" cy="-10" r="2.4"/><circle class="sn" style="--dx:-18px;animation-duration:9.2s;animation-delay:-5.1s" cx="1106" cy="-10" r="3"/><circle class="sn" style="--dx:16px;animation-duration:11.5s;animation-delay:-14.9s" cx="910" cy="-10" r="1.4"/><circle class="sn" style="--dx:20px;animation-duration:11.8s;animation-delay:-11.4s" cx="92" cy="-10" r="3"/><circle class="sn" style="--dx:-30px;animation-duration:10.1s;animation-delay:-14.6s" cx="1014" cy="-10" r="1.4"/><circle class="sn" style="--dx:4px;animation-duration:14.6s;animation-delay:-6.3s" cx="1078" cy="-10" r="3"/><circle class="sn" style="--dx:26px;animation-duration:9.5s;animation-delay:-8.0s" cx="989" cy="-10" r="2.4"/><circle class="sn" style="--dx:21px;animation-duration:14.4s;animation-delay:-10.0s" cx="606" cy="-10" r="1.4"/><circle class="sn" style="--dx:-49px;animation-duration:13.2s;animation-delay:-8.8s" cx="320" cy="-10" r="3"/><circle class="sn" style="--dx:46px;animation-duration:12.5s;animation-delay:-0.8s" cx="645" cy="-10" r="3"/><circle class="sn" style="--dx:-44px;animation-duration:11.7s;animation-delay:-10.8s" cx="653" cy="-10" r="1.4"/><circle class="sn" style="--dx:-22px;animation-duration:10.4s;animation-delay:-7.2s" cx="499" cy="-10" r="1.4"/><circle class="sn" style="--dx:16px;animation-duration:7.8s;animation-delay:-12.2s" cx="959" cy="-10" r="1.8"/><circle class="sn" style="--dx:-19px;animation-duration:11.8s;animation-delay:-1.7s" cx="854" cy="-10" r="3"/><circle class="sn" style="--dx:-35px;animation-duration:8.6s;animation-delay:-0.8s" cx="1081" cy="-10" r="1.8"/><circle class="sn" style="--dx:-35px;animation-duration:9.9s;animation-delay:-2.1s" cx="853" cy="-10" r="3"/><circle class="sn" style="--dx:26px;animation-duration:9.1s;animation-delay:-8.7s" cx="859" cy="-10" r="2.4"/><circle class="sn" style="--dx:49px;animation-duration:13.0s;animation-delay:-12.2s" cx="280" cy="-10" r="2.4"/><circle class="sn" style="--dx:43px;animation-duration:8.0s;animation-delay:-7.2s" cx="1030" cy="-10" r="2.4"/><circle class="sn" style="--dx:50px;animation-duration:11.1s;animation-delay:-12.7s" cx="562" cy="-10" r="2.4"/><circle class="sn" style="--dx:28px;animation-duration:12.5s;animation-delay:-8.5s" cx="389" cy="-10" r="2.4"/><circle class="sn" style="--dx:46px;animation-duration:8.9s;animation-delay:-14.3s" cx="1028" cy="-10" r="1.8"/><circle class="sn" style="--dx:37px;animation-duration:7.3s;animation-delay:-0.9s" cx="554" cy="-10" r="2.4"/><circle class="sn" style="--dx:4px;animation-duration:7.2s;animation-delay:-0.6s" cx="455" cy="-10" r="2.4"/><circle class="sn" style="--dx:-41px;animation-duration:13.0s;animation-delay:-13.7s" cx="329" cy="-10" r="1.8"/><circle class="sn" style="--dx:30px;animation-duration:14.9s;animation-delay:-7.3s" cx="725" cy="-10" r="1.8"/><circle class="sn" style="--dx:-7px;animation-duration:9.7s;animation-delay:-11.2s" cx="152" cy="-10" r="1.4"/><circle class="sn" style="--dx:7px;animation-duration:13.5s;animation-delay:-9.4s" cx="436" cy="-10" r="3"/><circle class="sn" style="--dx:4px;animation-duration:13.0s;animation-delay:-5.9s" cx="308" cy="-10" r="2.4"/><circle class="sn" style="--dx:-31px;animation-duration:12.2s;animation-delay:-14.8s" cx="666" cy="-10" r="2.4"/><circle class="sn" style="--dx:20px;animation-duration:13.1s;animation-delay:-12.4s" cx="376" cy="-10" r="3"/><circle class="sn" style="--dx:33px;animation-duration:10.0s;animation-delay:-1.5s" cx="663" cy="-10" r="1.4"/><circle class="sn" style="--dx:19px;animation-duration:7.7s;animation-delay:-8.5s" cx="992" cy="-10" r="3"/><circle class="sn" style="--dx:-12px;animation-duration:13.6s;animation-delay:-0.1s" cx="635" cy="-10" r="1.8"/><circle class="sn" style="--dx:34px;animation-duration:11.8s;animation-delay:-10.4s" cx="1013" cy="-10" r="2.4"/><circle class="sn" style="--dx:-14px;animation-duration:14.1s;animation-delay:-3.3s" cx="669" cy="-10" r="2.4"/><circle class="sn" style="--dx:-35px;animation-duration:9.6s;animation-delay:-6.6s" cx="571" cy="-10" r="3"/><circle class="sn" style="--dx:17px;animation-duration:13.4s;animation-delay:-4.6s" cx="650" cy="-10" r="1.8"/><circle class="sn" style="--dx:1px;animation-duration:14.7s;animation-delay:-10.9s" cx="1057" cy="-10" r="1.8"/><circle class="sn" style="--dx:-40px;animation-duration:9.9s;animation-delay:-5.5s" cx="744" cy="-10" r="3"/><circle class="sn" style="--dx:24px;animation-duration:10.1s;animation-delay:-2.9s" cx="1154" cy="-10" r="2.4"/><circle class="sn" style="--dx:-1px;animation-duration:11.3s;animation-delay:-12.5s" cx="1152" cy="-10" r="1.8"/><circle class="sn" style="--dx:-28px;animation-duration:7.7s;animation-delay:-6.8s" cx="576" cy="-10" r="1.4"/><circle class="sn" style="--dx:-22px;animation-duration:11.1s;animation-delay:-8.2s" cx="1162" cy="-10" r="2.4"/><circle class="sn" style="--dx:-48px;animation-duration:12.2s;animation-delay:-12.1s" cx="131" cy="-10" r="2.4"/><circle class="sn" style="--dx:50px;animation-duration:11.4s;animation-delay:-5.0s" cx="560" cy="-10" r="1.4"/><circle class="sn" style="--dx:-10px;animation-duration:7.7s;animation-delay:-9.5s" cx="294" cy="-10" r="1.4"/><circle class="sn" style="--dx:45px;animation-duration:13.5s;animation-delay:-6.3s" cx="451" cy="-10" r="3"/><circle class="sn" style="--dx:47px;animation-duration:14.3s;animation-delay:-5.1s" cx="940" cy="-10" r="3"/><circle class="sn" style="--dx:-6px;animation-duration:9.7s;animation-delay:-14.5s" cx="279" cy="-10" r="3"/><circle class="sn" style="--dx:12px;animation-duration:11.3s;animation-delay:-10.8s" cx="94" cy="-10" r="3"/><circle class="sn" style="--dx:46px;animation-duration:13.6s;animation-delay:-10.0s" cx="7" cy="-10" r="3"/><circle class="sn" style="--dx:-39px;animation-duration:14.1s;animation-delay:-14.4s" cx="49" cy="-10" r="2.4"/><circle class="sn" style="--dx:40px;animation-duration:7.1s;animation-delay:-1.6s" cx="861" cy="-10" r="1.8"/><circle class="sn" style="--dx:-19px;animation-duration:12.9s;animation-delay:-14.9s" cx="769" cy="-10" r="1.8"/><circle class="sn" style="--dx:-9px;animation-duration:8.6s;animation-delay:-6.4s" cx="598" cy="-10" r="2.4"/><circle class="sn" style="--dx:-43px;animation-duration:10.8s;animation-delay:-11.0s" cx="621" cy="-10" r="1.8"/><circle class="sn" style="--dx:49px;animation-duration:14.4s;animation-delay:-13.7s" cx="939" cy="-10" r="1.4"/><circle class="sn" style="--dx:24px;animation-duration:10.8s;animation-delay:-12.0s" cx="640" cy="-10" r="1.4"/><circle class="sn" style="--dx:-25px;animation-duration:8.5s;animation-delay:-3.3s" cx="482" cy="-10" r="3"/><circle class="sn" style="--dx:26px;animation-duration:11.1s;animation-delay:-6.6s" cx="575" cy="-10" r="3"/><circle class="sn" style="--dx:-28px;animation-duration:14.3s;animation-delay:-14.1s" cx="1122" cy="-10" r="3"/><circle class="sn" style="--dx:-17px;animation-duration:10.9s;animation-delay:-6.0s" cx="700" cy="-10" r="1.4"/><circle class="sn" style="--dx:11px;animation-duration:13.9s;animation-delay:-6.0s" cx="445" cy="-10" r="1.8"/><circle class="sn" style="--dx:-1px;animation-duration:14.8s;animation-delay:-11.9s" cx="562" cy="-10" r="1.4"/><circle class="sn" style="--dx:34px;animation-duration:14.4s;animation-delay:-13.4s" cx="967" cy="-10" r="2.4"/><circle class="sn" style="--dx:7px;animation-duration:13.4s;animation-delay:-10.7s" cx="322" cy="-10" r="3"/><circle class="sn" style="--dx:-30px;animation-duration:13.2s;animation-delay:-2.2s" cx="1057" cy="-10" r="1.8"/><circle class="sn" style="--dx:31px;animation-duration:12.9s;animation-delay:-9.3s" cx="1056" cy="-10" r="1.4"/><circle class="sn" style="--dx:-31px;animation-duration:11.6s;animation-delay:-2.7s" cx="418" cy="-10" r="1.8"/><circle class="sn" style="--dx:-34px;animation-duration:7.7s;animation-delay:-4.0s" cx="1081" cy="-10" r="1.4"/><circle class="sn" style="--dx:11px;animation-duration:12.5s;animation-delay:-1.2s" cx="1112" cy="-10" r="2.4"/><circle class="sn" style="--dx:-48px;animation-duration:13.3s;animation-delay:-6.3s" cx="186" cy="-10" r="3"/><circle class="sn" style="--dx:-24px;animation-duration:7.3s;animation-delay:-6.2s" cx="1012" cy="-10" r="1.8"/><circle class="sn" style="--dx:-11px;animation-duration:9.5s;animation-delay:-6.1s" cx="1139" cy="-10" r="2.4"/><circle class="sn" style="--dx:9px;animation-duration:12.3s;animation-delay:-1.0s" cx="152" cy="-10" r="1.8"/><circle class="sn" style="--dx:-37px;animation-duration:12.3s;animation-delay:-10.1s" cx="249" cy="-10" r="3"/><circle class="sn" style="--dx:-49px;animation-duration:13.9s;animation-delay:-10.7s" cx="973" cy="-10" r="1.8"/><circle class="sn" style="--dx:-13px;animation-duration:11.5s;animation-delay:-6.9s" cx="21" cy="-10" r="1.8"/></g>
+</svg>
+<div class="wrap">
+ <span class="dev">Гра в розробці</span>
+ <h1>Волинь РП</h1>
+ <p>Рольове життя серед засніжених лісів, озер і старих замків.</p>
+ <div class="btns"><a class="btn main" href="https://discord.gg/eaP3A86eR" target="_blank" rel="noopener">Зайти в Discord</a><a class="btn ghost" href="#about">Дізнатися більше</a></div>
+</div>
+</header>
+<div class="rushnyk" aria-hidden="true"></div>
+
+<section id="about"><div class="wrap about">
+ <div>
+  <h2>Живе місто, у якому ти — головний герой</h2>
+  <p class="lead">Волинь РП — український рольовий проєкт для Roblox, який зараз у розробці. Ми створюємо місто, де ти зможеш обрати професію, знайти друзів і побудувати власну історію.</p>
+ </div>
+ <div class="facts">
+  <div><b>Українською</b><span>Спілкування, правила й сюжети — рідною мовою</span></div>
+  <div><b>Справжній колорит</b><span>Локації, натхненні містами й природою краю</span></div>
+  <div><b>Для кожного</b><span>Новачкам допомагає команда та досвідчені гравці</span></div>
+ </div>
+</div></section>
+
+<section class="alt" id="places"><div class="wrap">
+ <h2>Місця, де відбувається історія</h2>
+ <p class="lead">Мапа створюється за мотивами Волині — від міських вулиць до тихих берегів.</p>
+ <div class="places">
+  <div class="place"><h3>Луцьк</h3><p>Старе місто, замок Любарта та жваві центральні вулиці.</p></div>
+  <div class="place is-soon"><h3>Світязь<span class="soon">Скоро</span></h3><p>Озеро, пляжі, бази відпочинку й вечори біля води.</p></div>
+  <div class="place is-soon"><h3>Ковель<span class="soon">Скоро</span></h3><p>Залізничний вокзал, ринок і робота для кожного.</p></div>
+  <div class="place is-soon"><h3>Поліські ліси<span class="soon">Скоро</span></h3><p>Хутори, фермерство, полювання й риболовля.</p></div>
+ </div>
+</div></section>
+
+<section id="jobs"><div class="wrap">
+ <h2>Обери свою професію</h2>
+ <p class="lead">Натисни на роль, щоб побачити, чим вона займається.</p>
+ <div class="jobs" role="group" aria-label="Професії" id="jobbtns"></div>
+ <div class="jobbox" aria-live="polite"><h3 id="jt"></h3><p id="jd"></p></div>
+</div></section>
+
+<section class="alt" id="sbu"><div class="wrap">
+ <h2>СБУ — Служба безпеки України</h2>
+ <p class="lead">Окрема структура міста, яка захищає державну безпеку та береться за найскладніші справи.</p>
+ <div class="places">
+  <div class="place"><h3>Контррозвідка</h3><p>Виявляє загрози, стежить за підозрілою діяльністю та запобігає злочинам.</p></div>
+  <div class="place"><h3>Розслідування</h3><p>Збирає докази, допитує свідків і веде резонансні справи до кінця.</p></div>
+  <div class="place"><h3>Робота з поліцією</h3><p>Координує дії з патрулем, а також отримує від нього затриманих.</p></div>
+ </div>
+ <p class="sbu-note">Заявки до СБУ приймаються на форумі: там же правила служби та вимоги до кандидатів.</p>
+ <a class="btn main" href="#" id="forum1" target="_blank" rel="noopener">Перейти на форум</a>
+</div></section>
+
+<section id="rules"><div class="wrap">
+ <h2>Правила міста</h2>
+ <ul class="rules">
+  <li>Грай у своїй ролі та не виходь із неї без причини.</li>
+  <li>Поважай інших гравців, без образ і дискримінації.</li>
+  <li>Не використовуй баги, чіти та сторонні програми.</li>
+  <li>Не вбивай і не грабуй без розвитку сюжету.</li>
+  <li>Слухайся адміністрації та рішень модераторів.</li>
+  <li>Тримай чат чистим: без спаму й реклами.</li>
+ </ul>
+ <p class="lead">Повний список правил — у нашому Discord.</p>
+</div></section>
+
+<section class="alt" id="join"><div class="wrap">
+ <h2>Як долучитися до спільноти</h2>
+ <ol class="steps">
+  <li><div><b><a href="https://discord.gg/eaP3A86eR" target="_blank" rel="noopener">Зайди в Discord</a></b><span>Прочитай правила та познайомся з командою.</span></div></li>
+  <li><div><b>Пройди верифікацію</b><span>Підтвердь акаунт у Discord, щоб отримати доступ до гри.</span></div></li>
+  <li><div><b>Чекай на реліз</b><span>Слідкуй за новинами в Discord: ми повідомимо, коли гра вийде.</span></div></li>
+ </ol>
+</div></section>
+
+<section class="cta"><div class="wrap">
+ <h2>Волинь чекає на тебе</h2>
+ <p class="lead">Приєднуйся до спільноти та дізнавайся про реліз першим.</p>
+ <div class="btns"><a class="btn main" href="https://discord.gg/eaP3A86eR" target="_blank" rel="noopener">Зайти в Discord</a><a class="btn ghost" href="#" id="forum2" target="_blank" rel="noopener">Перейти на форум</a></div>
+</div></section>
+
+<footer>© 2026 Волинь РП. Фанатський проєкт, не пов'язаний з Roblox Corporation.</footer>
+
+<script>
+const jobs=[
+["Поліція","Патрулює вулиці, перевіряє документи й розслідує порушення. Потрібні спокій і знання правил."],
+["СБУ","Розслідує справи, що загрожують безпеці міста, веде спостереження й співпрацює з поліцією."],
+["Швидка","Приїжджає на виклики, надає допомогу пораненим і возить пацієнтів до лікарні."],
+["Рятувальники","Гасять пожежі, шукають людей у лісах і допомагають під час НП."],
+["Таксист","Возить гравців містом і знає найкоротші шляхи між Луцьком і Світязем."],
+["Фермер","Вирощує врожай, продає його на ринку та тримає господарство на хуторі."],
+["Журналіст","Знімає репортажі, веде місцеві новини й розповідає, що відбувається в місті."]
+];
+const box=document.getElementById('jobbtns'),jt=document.getElementById('jt'),jd=document.getElementById('jd');
+function pick(i){
+  [...box.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  jt.textContent=jobs[i][0];jd.textContent=jobs[i][1];
+}
+jobs.forEach((j,i)=>{const b=document.createElement('button');b.type='button';b.textContent=j[0];b.onclick=()=>pick(i);box.appendChild(b)});
+pick(0);
+</script>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+<script>
+(function(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const c=document.getElementById('snow'),x=c.getContext('2d');let w,h,d,col='#fff',fl=[],t=0;
+ function size(){d=window.devicePixelRatio||1;w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);
+  const n=Math.round(Math.min(110,w/12));fl=[];for(let i=0;i<n;i++)fl.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.4+1,v:Math.random()*.9+.4,s:Math.random()*Math.PI*2})}
+ function frame(){
+  if(document.hidden){requestAnimationFrame(frame);return}
+  if(t++%90===0)col=getComputedStyle(document.documentElement).getPropertyValue('--flake').trim()||'#fff';
+  x.clearRect(0,0,w,h);x.fillStyle=col;x.globalAlpha=.8;
+  for(const f of fl){f.y+=f.v;f.s+=.012;f.x+=Math.sin(f.s)*.4;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}
+   x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}
+  requestAnimationFrame(frame)}
+ addEventListener('resize',size);size();frame();
+})();
+</script>
+</body>
+</html>
